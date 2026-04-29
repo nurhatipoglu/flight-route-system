@@ -1,0 +1,459 @@
+{
+  "info": {
+    "name": "Flight Route API",
+    "description": "Aviation Route System — Spring Boot 4.0.5 REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('token', json.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"ThyFlight-Admin-local-9mK2\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login (Agency)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('token', json.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"agency\",\n  \"password\": \"ThyFlight-Agency-local-5pQ8\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "item": [
+        {
+          "name": "Get All Locations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Get Location by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/locations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (Airport - IST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Istanbul Airport\",\n  \"country\": \"Turkey\",\n  \"city\": \"Istanbul\",\n  \"locationCode\": \"IST\",\n  \"latitude\": 41.2753,\n  \"longitude\": 28.7519\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (Airport - SAW)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sabiha Gokcen Airport\",\n  \"country\": \"Turkey\",\n  \"city\": \"Istanbul\",\n  \"locationCode\": \"SAW\",\n  \"latitude\": 40.8986,\n  \"longitude\": 29.3092\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (Airport - LHR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"London Heathrow Airport\",\n  \"country\": \"United Kingdom\",\n  \"city\": \"London\",\n  \"locationCode\": \"LHR\",\n  \"latitude\": 51.4700,\n  \"longitude\": -0.4543\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (City Center - Taksim)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taksim Square\",\n  \"country\": \"Turkey\",\n  \"city\": \"Istanbul\",\n  \"locationCode\": \"CCTAK\",\n  \"latitude\": 41.0370,\n  \"longitude\": 28.9850\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (Wembley Stadium)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wembley Stadium\",\n  \"country\": \"United Kingdom\",\n  \"city\": \"London\",\n  \"locationCode\": \"CCWMB\",\n  \"latitude\": 51.5560,\n  \"longitude\": -0.2795\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations"]
+            }
+          }
+        },
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Istanbul Airport (Updated)\",\n  \"country\": \"Turkey\",\n  \"city\": \"Istanbul\",\n  \"locationCode\": \"IST\",\n  \"latitude\": 41.2753,\n  \"longitude\": 28.7519\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/locations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Location",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/locations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "locations", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transportations",
+      "item": [
+        {
+          "name": "Get All Transportations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Get Transportation by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (BUS: Taksim -> IST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 4,\n  \"destinationLocationId\": 1,\n  \"transportationType\": \"BUS\",\n  \"operatingDays\": [1, 2, 3, 4, 5, 6, 7]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (SUBWAY: Taksim -> IST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 4,\n  \"destinationLocationId\": 1,\n  \"transportationType\": \"SUBWAY\",\n  \"operatingDays\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (FLIGHT: IST -> LHR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 1,\n  \"destinationLocationId\": 3,\n  \"transportationType\": \"FLIGHT\",\n  \"operatingDays\": [1, 3, 5, 7]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (FLIGHT: SAW -> LHR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 2,\n  \"destinationLocationId\": 3,\n  \"transportationType\": \"FLIGHT\",\n  \"operatingDays\": [2, 4, 6]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (UBER: LHR -> Wembley)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 3,\n  \"destinationLocationId\": 5,\n  \"transportationType\": \"UBER\",\n  \"operatingDays\": [1, 2, 3, 4, 5, 6, 7]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Create Transportation (BUS: LHR -> Wembley)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 3,\n  \"destinationLocationId\": 5,\n  \"transportationType\": \"BUS\",\n  \"operatingDays\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations"]
+            }
+          }
+        },
+        {
+          "name": "Update Transportation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originLocationId\": 4,\n  \"destinationLocationId\": 1,\n  \"transportationType\": \"BUS\",\n  \"operatingDays\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Transportation",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/transportations/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transportations", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "Search Routes (Taksim -> Wembley, Monday)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/routes?originId=4&destinationId=5&date=2025-03-10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "routes"],
+              "query": [
+                { "key": "originId", "value": "4" },
+                { "key": "destinationId", "value": "5" },
+                { "key": "date", "value": "2025-03-10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Routes (IST -> LHR, Wednesday)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/routes?originId=1&destinationId=3&date=2025-03-12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "routes"],
+              "query": [
+                { "key": "originId", "value": "1" },
+                { "key": "destinationId", "value": "3" },
+                { "key": "date", "value": "2025-03-12" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Routes (No result expected - Tuesday IST->LHR)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/routes?originId=1&destinationId=3&date=2025-03-11",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "routes"],
+              "query": [
+                { "key": "originId", "value": "1" },
+                { "key": "destinationId", "value": "3" },
+                { "key": "date", "value": "2025-03-11" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
